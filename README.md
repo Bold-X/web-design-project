@@ -109,7 +109,8 @@ data/              SQLite database and generated dev credentials (both git-ignor
 - [docs/security.md](docs/security.md) — threats, controls and the test that verifies each one
 - [docs/diagnosis.md](docs/diagnosis.md) — defects D1–D3 with before/after evidence, insufficient-evidence case
 - [docs/accessibility.md](docs/accessibility.md) — accessibility and compatibility checks
-- [docs/REPORT.md](docs/REPORT.md) — final report
+- [docs/CarCare-Project-Report.docx](docs/CarCare-Project-Report.docx) — final report on the course template (Word)
+- [docs/REPORT.md](docs/REPORT.md) — the same report in Markdown
 - [docs/demo-script.md](docs/demo-script.md) — 8-minute demo script
 - [slides/CarCare-presentation.pptx](slides/CarCare-presentation.pptx) — slides
 
