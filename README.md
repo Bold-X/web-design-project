@@ -92,28 +92,29 @@ and service edit is still there (verified by `tests/persistence.test.js`).
 ```
 server/            HTTP server, routes, validation, business rules, security, SQLite schema and seed
   routes/          auth.js, services.js, bookings.js
-public/            index.html, css/styles.css, js/ (store, router, api client, views/)
+public/            index.html, css/styles.css, js/ (store, router, api client, views/), img/
 tests/             node:test suites, run with npm test
 scripts/           collect-evidence.js, capture-ui.js
 evidence/          ui/  http/  validation/  quality/  security/
-docs/              scope, state plan, API contract, security, diagnosis, accessibility, report, demo script
-slides/            presentation (CarCare-presentation.pptx)
+report/            final project report (Word)
 data/              SQLite database and generated dev credentials (both git-ignored)
 ```
 
-## Documents
+## Evidence
 
-- [docs/scope.md](docs/scope.md) — one-page scope, roles, journeys, business rules (M0)
-- [docs/state-plan.md](docs/state-plan.md) — interaction and state plan (M1/M2)
-- [docs/api.md](docs/api.md) — HTTP contract: routes, methods, status codes, validation
-- [docs/security.md](docs/security.md) — threats, controls and the test that verifies each one
-- [docs/diagnosis.md](docs/diagnosis.md) — defects D1–D3 with before/after evidence, insufficient-evidence case
-- [docs/accessibility.md](docs/accessibility.md) — accessibility and compatibility checks
-- [docs/CarCare-Project-Report.docx](docs/CarCare-Project-Report.docx) — final report on the course template (Word)
-- [docs/REPORT.md](docs/REPORT.md) — the same report in Markdown
-- [docs/demo-script.md](docs/demo-script.md) — 8-minute demo script
-- [slides/CarCare-presentation.pptx](slides/CarCare-presentation.pptx) — slides
+| Folder | Contents |
+|--------|----------|
+| [evidence/ui](evidence/ui) | screenshots of J1–J3 at desktop and mobile widths, validation errors |
+| [evidence/http](evidence/http) | request/response transcripts for J1, J2, J3 and service CRUD, with the stored rows read back |
+| [evidence/validation](evidence/validation) | invalid requests sent straight to the server, showing nothing was stored |
+| [evidence/quality](evidence/quality) | latest test run, before/after output for defects D1 and D2 |
+| [evidence/security](evidence/security) | scripted verification of controls S1–S13 and manual browser checks |
+
+## Report
+
+[report/CarCare-Project-Report.docx](report/CarCare-Project-Report.docx): scope, system structure, decisions,
+API and validation, data, quality and security tests, diagnosis, limitations and individual contributions.
 
 ## Submitted version
 
-Final tag: `v1.1.0`. Record the hash with `git rev-parse v1.1.0` and make sure every team member demos this exact version.
+Final tag: `v1.1.0`.

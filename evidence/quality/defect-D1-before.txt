@@ -1,4 +1,4 @@
-# Defect D1 — BEFORE fix (commit 334330e)
+# Defect D1 — BEFORE fix (commit b01e8dd)
 # Command: node --test tests/regression-d1-timezone.test.js
 # Run at: 2026-12-16T19:19:46Z
 

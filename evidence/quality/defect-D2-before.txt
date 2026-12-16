@@ -1,4 +1,4 @@
-# Defect D2 — BEFORE fix (commit 0d9f890 + new security tests)
+# Defect D2 — BEFORE fix (commit c28ff77 + new security tests)
 # Command: node --test --test-name-pattern=S11 tests/security.test.js
 # Run at: 2026-12-16T19:22:53Z
 
