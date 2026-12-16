@@ -101,6 +101,7 @@ export default [
     const user = requireUser(ctx);
     const now = ctx.now();
     const { value, errors } = validateBooking(await readJson(ctx.req), now);
+    if (errors.body) throw validationError(errors); // D2: body was not an object; no value to inspect
     if (!errors.appointment_date && value.appointment_date) {
       const reason = checkBookingDate(value.appointment_date, now);
       if (reason) errors.appointment_date = reason;

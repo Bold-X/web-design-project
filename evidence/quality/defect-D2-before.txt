@@ -1,0 +1,30 @@
+# Defect D2 — BEFORE fix (commit c52df5d + new security tests)
+# Command: node --test --test-name-pattern=S11 tests/security.test.js
+# Run at: 2026-12-16T19:22:53Z
+
+✖ S11 malformed, oversized and wrong-type bodies are rejected before any processing (45.3528ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.1977
+
+✖ failing tests:
+
+test at tests\security.test.js:125:1
+✖ S11 malformed, oversized and wrong-type bodies are rejected before any processing (45.3528ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 422
+  
+      at TestContext.<anonymous> (file:///<project>/tests/security.test.js:132:10)
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

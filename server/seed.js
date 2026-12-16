@@ -33,7 +33,7 @@ function credential(envName) {
   return process.env[envName] || `${randomBytes(6).toString('base64url')}7a`;
 }
 
-export function seedIfEmpty(db, { quiet = false } = {}) {
+export function seedIfEmpty(db, { quiet = false, samples = true, writeCredentials = true } = {}) {
   const { n } = db.prepare('SELECT COUNT(*) AS n FROM users').get();
   if (n > 0) return null;
 
@@ -59,7 +59,7 @@ export function seedIfEmpty(db, { quiet = false } = {}) {
     const insBooking = db.prepare(`INSERT INTO bookings (user_id, kind, service_id, vehicle_make, vehicle_model, vehicle_year, plate,
       appointment_date, slot, description, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     const insEvent = db.prepare('INSERT INTO booking_events (booking_id, status, note, actor_id) VALUES (?, ?, ?, ?)');
-    const samples = [
+    const sampleJobs = [
       [customerId, 'service', 1, 'Toyota', 'Corolla', 2017, 'KJT 4821', addDays(shopToday(), -9), '09:00', '', 'completed',
         [['pending', 'Booking received.'], ['confirmed', ''], ['in_progress', 'Car in bay 1.'], ['completed', 'Done. Next oil change due at 98,000 km.']]],
       [customerId, 'repair', null, 'Toyota', 'Corolla', 2017, 'KJT 4821', days[0], '10:00',
@@ -70,7 +70,7 @@ export function seedIfEmpty(db, { quiet = false } = {}) {
       [otherId, 'service', 7, 'Volkswagen', 'Golf', 2015, 'LMB 7710', days[1], '08:00', '', 'in_progress',
         [['pending', 'Booking received.'], ['confirmed', ''], ['in_progress', 'Belt kit ordered; work started.']]],
     ];
-    for (const [uid, kind, svc, make, model, year, plate, date, slot, desc, status, events] of samples) {
+    for (const [uid, kind, svc, make, model, year, plate, date, slot, desc, status, events] of samples ? sampleJobs : []) {
       const id = Number(insBooking.run(uid, kind, svc, make, model, year, plate, date, slot, desc, status).lastInsertRowid);
       for (const [s, note] of events) insEvent.run(id, s, note, s === 'pending' ? uid : 1);
     }
@@ -86,7 +86,7 @@ export function seedIfEmpty(db, { quiet = false } = {}) {
     `sam@carcare.local    ${process.env.SEED_CUSTOMER_PASSWORD ? '(from SEED_CUSTOMER_PASSWORD)' : customerPass}`,
     '',
   ];
-  if (!process.env.CARCARE_DB || process.env.CARCARE_DB === DEFAULT_DB_PATH) writeFileSync(CREDENTIALS_FILE, lines.join('\n'));
+  if (writeCredentials) writeFileSync(CREDENTIALS_FILE, lines.join('\n'));
   if (!quiet) console.log(`Seeded demo data. Sign-in details written to data/dev-credentials.txt (first booking ${bookingRef(1)}).`);
   return { adminPass, customerPass };
 }

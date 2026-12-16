@@ -1,0 +1,13 @@
+# Defect D2 — AFTER fix
+# Command: node --test --test-name-pattern=S11 tests/security.test.js
+# Run at: 2026-12-16T19:22:57Z
+
+✔ S11 malformed, oversized and wrong-type bodies are rejected before any processing (44.9412ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.5592
