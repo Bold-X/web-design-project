@@ -30,9 +30,17 @@ export function canTransition(from, to, role) {
   return allowedNextStatuses(from, role).includes(to);
 }
 
-// The date "today" for the shop.
-export function shopToday(now = new Date()) {
-  return now.toISOString().slice(0, 10);
+// The shop's time zone. Dates and slots are always shop-local. Defaults to the server's zone.
+export const SHOP_TZ = process.env.SHOP_TZ || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+
+// The calendar date "today" in the shop's time zone, as YYYY-MM-DD.
+// D1 fix: this used to be now.toISOString().slice(0, 10), which is the UTC date and is wrong
+// for several hours every night in any zone that is not UTC.
+export function shopToday(now = new Date(), tz = SHOP_TZ) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(now);
+  const get = (type) => parts.find((p) => p.type === type).value;
+  return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
 export function addDays(isoDate, days) {
@@ -46,8 +54,8 @@ export function isClosedDay(isoDate) {
 }
 
 // Returns null when the date is bookable, otherwise a message for the user.
-export function checkBookingDate(isoDate, now = new Date()) {
-  const today = shopToday(now);
+export function checkBookingDate(isoDate, now = new Date(), tz = SHOP_TZ) {
+  const today = shopToday(now, tz);
   const earliest = addDays(today, MIN_LEAD_DAYS);
   const latest = addDays(today, MAX_LEAD_DAYS);
   if (isoDate < earliest) return `Bookings open from ${earliest} (tomorrow).`;

@@ -1,0 +1,17 @@
+# Defect D1 — AFTER fix
+# Command: node --test tests/regression-d1-timezone.test.js
+# Run at: 2026-12-16T19:19:55Z
+
+✔ D1: shopToday uses the shop time zone, not UTC (2.0612ms)
+✔ D1: a same-day booking is rejected just after local midnight (0.3423ms)
+✔ D1: the next local day is still bookable (0.5963ms)
+✔ D1: west of UTC, late evening still counts as the local day (0.4238ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.8581
+exit code: 0
