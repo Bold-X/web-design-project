@@ -115,4 +115,4 @@ data/              SQLite database and generated dev credentials (both git-ignor
 
 ## Submitted version
 
-Final tag: `v1.0.0`. Record the hash with `git rev-parse v1.0.0` and make sure every team member demos this exact version.
+Final tag: `v1.1.0`. Record the hash with `git rev-parse v1.1.0` and make sure every team member demos this exact version.
