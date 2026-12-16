@@ -1,4 +1,4 @@
-# npm test — commit aa396df — 2026-12-16T19:51:35.569Z — Node v24.21.0 on win32
+# npm test — commit ee1d10b — 2026-12-16T19:51:35.569Z — Node v24.21.0 on win32
 
 ✔ document has a language, a zoomable viewport and a skip link to main (0.5959ms)
 ✔ landmarks: header, nav with label, main, footer; live region for toasts (0.1254ms)

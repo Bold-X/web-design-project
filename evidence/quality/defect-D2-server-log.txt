@@ -1,4 +1,4 @@
-# D2 reproduced on pre-fix commit c52df5d (temporary worktree, temporary DB), 2026-12-16T19:30:05Z
+# D2 reproduced on pre-fix commit 0d9f890 (temporary worktree, temporary DB), 2026-12-16T19:30:05Z
 
 $ curl -X POST /api/bookings  -H "X-CarCare: 1" -H "Content-Type: application/json" -d "[1,2,3]"   (signed in as sam)
 {"error":"Something went wrong on our side.","requestId":"2c8fc490"}
