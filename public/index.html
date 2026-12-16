@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarCare · Service &amp; repair workshop</title>
+  <meta name="description" content="Book car maintenance and repairs, check bay availability and follow your car through the workshop.">
+  <meta name="theme-color" content="#17191b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#/" aria-label="CarCare, service menu">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">CarCare</span>
+        <span class="brand__sub">Service &amp; repair</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <ul class="nav__list" data-nav></ul>
+      </nav>
+    </div>
+    <div class="hours" aria-label="Opening hours">
+      <span>Mon–Sat 08:00–17:00</span><span class="hours__sep" aria-hidden="true">/</span><span>2 service bays</span><span class="hours__sep" aria-hidden="true">/</span><span>Sunday closed</span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="notice">CarCare needs JavaScript turned on to book and track jobs.</p></noscript>
+    <div id="view" class="view"></div>
+  </main>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true" data-toasts></div>
+
+  <footer class="footer">
+    <p>CarCare workshop · 14 Foundry Lane · Course project CSE362c, Fall 2026</p>
+  </footer>
+</body>
+</html>

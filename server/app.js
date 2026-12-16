@@ -49,7 +49,7 @@ export function createApp(db, { now = () => new Date(), logger = console, limite
     const body = await readFile(file);
     res.writeHead(200, {
       'Content-Type': MIME[extname(file)] || 'application/octet-stream',
-      'Cache-Control': extname(file) === '.html' ? 'no-cache' : 'public, max-age=300',
+      'Cache-Control': 'no-cache',
     });
     res.end(req.method === 'HEAD' ? undefined : body);
   }
