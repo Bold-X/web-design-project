@@ -24,7 +24,11 @@ async function request(method, url, body) {
   }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(res.status, data.error || `Request failed (${res.status}).`, data.fields || {}, data.requestId);
+  if (!res.ok) {
+    // Server errors carry a request id that matches the server log line; show it so a report can be traced.
+    const msg = data.error || `Request failed (${res.status}).`;
+    throw new ApiError(res.status, res.status >= 500 && data.requestId ? `${msg} (ref ${data.requestId})` : msg, data.fields || {}, data.requestId);
+  }
   return data;
 }
 

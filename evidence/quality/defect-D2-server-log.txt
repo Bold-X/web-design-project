@@ -1,0 +1,11 @@
+# D2 reproduced on pre-fix commit c52df5d (temporary worktree, temporary DB), 2026-12-16T19:30:05Z
+
+$ curl -X POST /api/bookings  -H "X-CarCare: 1" -H "Content-Type: application/json" -d "[1,2,3]"   (signed in as sam)
+{"error":"Something went wrong on our side.","requestId":"2c8fc490"}
+
+## Server log
+[2c8fc490] POST /api/bookings TypeError: Cannot read properties of undefined (reading 'appointment_date')
+    at Object.handler (file:///C:/Users/mrwan/AppData/Local/Temp/tmp.Xi5sgmUniL/old/server/routes/bookings.js:104:43)
+[2c8fc490] POST /api/bookings -> 500 (1 ms)
+
+The client sees only a generic message + request id (control S13); the log line with the same id shows the cause.
