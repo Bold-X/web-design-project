@@ -110,6 +110,8 @@ subscribe((state, prev) => {
 });
 
 window.addEventListener('hashchange', () => {
+  // Dialogs belong to the view that opened them; close them when the route changes (e.g. Back button).
+  for (const dlg of document.querySelectorAll('dialog[open]')) dlg.close();
   navEl.dataset.open = 'false';
   navToggle.setAttribute('aria-expanded', 'false');
   setState({ route: parseHash() });

@@ -13,6 +13,7 @@
     "seed": "node server/seed.js",
     "reset": "node server/seed.js --reset",
     "test": "node --test --test-reporter=spec \"tests/*.test.js\"",
-    "evidence": "node scripts/collect-evidence.js"
+    "evidence": "node scripts/collect-evidence.js",
+    "capture-ui": "node scripts/capture-ui.js"
   }
 }

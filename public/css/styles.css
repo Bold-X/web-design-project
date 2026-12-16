@@ -139,7 +139,7 @@ p { margin: 0; }
 .btn .spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.field { display: grid; gap: 6px; }
+.field { display: grid; gap: 6px; align-content: start; }
 .field > label, .legend { font-weight: 600; font-size: .92rem; }
 .hint { font-size: .84rem; color: var(--ink-2); }
 .input, .select, .textarea {
