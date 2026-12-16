@@ -7,7 +7,7 @@ import {
 } from '../rules.js';
 
 const BOOKING_SELECT = `
-  SELECT b.*, s.name AS service_name, s.price_cents, s.duration_min, u.name AS customer_name, u.email AS customer_email
+  SELECT b.*, s.name AS service_name, s.category AS service_category, s.price_cents, s.duration_min, u.name AS customer_name, u.email AS customer_email
   FROM bookings b
   LEFT JOIN services s ON s.id = b.service_id
   JOIN users u ON u.id = b.user_id`;
@@ -16,7 +16,7 @@ function toBooking(r, viewer) {
   const out = {
     ref: bookingRef(r.id),
     kind: r.kind,
-    service: r.service_id ? { id: r.service_id, name: r.service_name, price: r.price_cents / 100, duration_min: r.duration_min } : null,
+    service: r.service_id ? { id: r.service_id, name: r.service_name, category: r.service_category, price: r.price_cents / 100, duration_min: r.duration_min } : null,
     vehicle: { make: r.vehicle_make, model: r.vehicle_model, year: r.vehicle_year, plate: r.plate },
     appointment_date: r.appointment_date,
     slot: r.slot,

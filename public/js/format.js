@@ -27,6 +27,17 @@ export const CATEGORY_LABELS = {
   diagnostics: 'Diagnostics',
 };
 
+// Photos in /img (credits: public/img/CREDITS.md).
+export const CATEGORY_IMAGES = {
+  maintenance: '/img/maintenance.webp',
+  brakes: '/img/brakes.webp',
+  engine: '/img/engine.webp',
+  tyres: '/img/tyres.webp',
+  electrical: '/img/electrical.webp',
+  diagnostics: '/img/diagnostics.webp',
+};
+export const categoryImage = (cat) => CATEGORY_IMAGES[cat] || '/img/workshop.webp';
+
 export const STATUS_LABELS = {
   pending: 'Pending',
   confirmed: 'Confirmed',

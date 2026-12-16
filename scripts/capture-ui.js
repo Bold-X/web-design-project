@@ -78,7 +78,9 @@ async function main() {
     await send('Page.navigate', { url: `${base}/${hash}` });
     await sleep(1600);
     if (script) { await send('Runtime.evaluate', { expression: script, awaitPromise: true }); await sleep(900); }
-    const { result } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full });
+    const shotMsg = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full });
+    if (!shotMsg.result) throw new Error(`${name}: ${JSON.stringify(shotMsg.error)}`);
+    const { result } = shotMsg;
     writeFileSync(join(out, `${name}.png`), Buffer.from(result.data, 'base64'));
     console.log(`  evidence/ui/${name}.png`);
   };

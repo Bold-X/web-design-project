@@ -1,7 +1,7 @@
 // Customer's own bookings, split into upcoming and past (derived from status), each with a progress rail.
 import { api } from '../api.js';
 import { setState, splitGarage } from '../store.js';
-import { h, replace } from '../dom.js';
+import { h, replace, photo } from '../dom.js';
 import { formatDate, statusBadge, plateBadge, progressRail, jobTitle } from '../format.js';
 
 async function load() {
@@ -31,9 +31,12 @@ export default {
     this.tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Bookings' });
     this.list = h('div', { role: 'tabpanel', id: 'garage-panel', tabindex: '0' });
     replace(root,
-      h('div', { class: 'page-head row row--between', style: 'max-width:none;align-items:end' },
-        h('div', { class: 'stack', style: 'gap:var(--s3)' }, h('p', { class: 'overline' }, 'Your jobs'), h('h1', {}, 'My garage')),
-        h('a', { class: 'btn btn--signal', href: '#/book' }, 'New booking')),
+      h('section', { class: 'banner banner--split', 'aria-labelledby': 'garage-h' },
+        photo('/img/workshop.webp', { cls: 'banner__img', width: 1400, height: 900, eager: true }),
+        h('div', { class: 'banner__content' },
+          h('div', { class: 'stack', style: 'gap:var(--s3)' }, h('p', { class: 'overline' }, 'Your jobs'), h('h1', { id: 'garage-h' }, 'My garage'),
+            h('p', { class: 'lede' }, 'Every booking and repair request, with its live status.')),
+          h('a', { class: 'btn btn--signal', href: '#/book' }, 'New booking'))),
       this.tabs, this.list);
     load();
     return this;

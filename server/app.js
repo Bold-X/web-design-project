@@ -18,6 +18,8 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.md': 'text/plain; charset=utf-8',
   '.ico': 'image/x-icon',
   '.json': 'application/json; charset=utf-8',
 };
@@ -49,7 +51,8 @@ export function createApp(db, { now = () => new Date(), logger = console, limite
     const body = await readFile(file);
     res.writeHead(200, {
       'Content-Type': MIME[extname(file)] || 'application/octet-stream',
-      'Cache-Control': 'no-cache',
+      // Code changes must show at once; photos never change, so the browser may keep them a day.
+      'Cache-Control': file.startsWith(join(PUBLIC_DIR, 'img') + sep) ? 'public, max-age=86400' : 'no-cache',
     });
     res.end(req.method === 'HEAD' ? undefined : body);
   }

@@ -1,7 +1,7 @@
 // J2 — Book a service or submit a repair request. Local form state drives a live job-card preview
 // and the slot board; the server makes the final decision (validation, date window, bay capacity).
 import { api, ApiError } from '../api.js';
-import { h, replace, field, errorSummary, setBusy, toast } from '../dom.js';
+import { h, replace, photo, field, errorSummary, setBusy, toast } from '../dom.js';
 import { formatMoney, formatDuration, formatDate, plateBadge } from '../format.js';
 
 const SLOT_ORDER = ['08:00', '09:00', '10:00', '11:00', null, '13:00', '14:00', '15:00', '16:00'];
@@ -159,10 +159,12 @@ export default {
     v.formEl.addEventListener('submit', (e) => { e.preventDefault(); v.submit(); });
 
     replace(v.root,
-      h('div', { class: 'page-head' },
-        h('p', { class: 'overline' }, 'New job card'),
-        h('h1', { id: 'book-h' }, 'Book the workshop'),
-        h('p', { class: 'lede' }, 'Bookings open from tomorrow up to 60 days ahead, Monday to Saturday.')),
+      h('section', { class: 'banner', 'aria-labelledby': 'book-h' },
+        v.bannerImg = photo('/img/maintenance.webp', { cls: 'banner__img', width: 900, height: 600, eager: true }),
+        h('div', { class: 'banner__content' },
+          h('p', { class: 'overline' }, 'New job card'),
+          h('h1', { id: 'book-h' }, 'Book the workshop'),
+          h('p', { class: 'lede' }, 'Bookings open from tomorrow up to 60 days ahead, Monday to Saturday.'))),
       h('div', { class: 'split split--book' },
         h('div', { class: 'panel' }, h('div', { class: 'panel__body' }, v.formEl)),
         h('aside', { class: 'sticky', 'aria-label': 'Job card preview' }, v.ticket)));
@@ -202,6 +204,7 @@ export default {
   renderKind() {
     const title = this.formEl.querySelector('[data-desc-title]');
     title.textContent = this.form.kind === 'repair' ? 'The problem' : 'Notes';
+    if (this.bannerImg) this.bannerImg.src = this.form.kind === 'repair' ? '/img/repair.webp' : '/img/maintenance.webp';
     this.renderServiceSelect();
     this.renderFields();
     this.renderTicket();

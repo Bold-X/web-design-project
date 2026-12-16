@@ -40,7 +40,8 @@ test('touch targets: buttons, inputs and nav links are at least 36px (44px for p
   assert.match(css, /\.btn \{[\s\S]*?min-height: 44px/);
   assert.match(css, /\.input, \.select, \.textarea \{[\s\S]*?min-height: 44px/);
   assert.match(css, /\.nav__link \{[\s\S]*?min-height: 44px/);
-  assert.match(css, /\.btn--sm \{ min-height: 36px/);
+  const sm = Number(css.match(/\.btn--sm \{ min-height: (\d+)px/)[1]);
+  assert.ok(sm >= 36, `.btn--sm is ${sm}px`);
 });
 
 // WCAG 2.x relative luminance contrast.
@@ -50,15 +51,25 @@ const lum = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-const token = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
+const token = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6}|rgb\\([^)]*\\))`, 'i'))[1];
+const hex = (n) => n.toString(16).padStart(2, '0');
+// Translucent tints (rgb(r g b / a)) are judged as the colour they produce on the surface below.
+const solid = (value, under) => {
+  if (value.startsWith('#')) return value;
+  const [r, g, b, a] = value.match(/[\d.]+/g).map(Number);
+  const base = [1, 3, 5].map((i) => parseInt(under.slice(i, i + 2), 16));
+  return `#${[r, g, b].map((c, i) => hex(Math.round(c * a + base[i] * (1 - a)))).join('')}`;
+};
 
 test('colour pairs used for text meet WCAG AA 4.5:1', () => {
+  const surface = token('surface');
   const pairs = [
-    ['ink', 'paper'], ['ink-2', 'paper'], ['ink-3', 'card'], ['signal-ink', 'paper'], ['ink', 'signal'], ['danger', 'danger-bg'],
+    ['text', 'bg'], ['text', 'surface'], ['text-2', 'surface'], ['text-2', 'surface-2'], ['text-3', 'surface'], ['text-3', 'bg-2'],
+    ['accent-ink', 'surface'], ['accent-ink', 'bg'], ['on-accent', 'accent'], ['danger', 'surface'], ['danger', 'danger-bg'],
     ...['pending', 'confirmed', 'in_progress', 'awaiting_parts', 'completed', 'cancelled'].map((s) => [`st-${s}`, `st-${s}-bg`]),
   ];
   for (const [fg, bg] of pairs) {
-    const ratio = contrast(token(fg), token(bg));
+    const ratio = contrast(solid(token(fg), surface), solid(token(bg), surface));
     assert.ok(ratio >= 4.5, `${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
   }
 });

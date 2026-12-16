@@ -2,7 +2,7 @@
 // status filter are derived on the client from the loaded list.
 import { api } from '../api.js';
 import { getState, setState, countByStatus } from '../store.js';
-import { h, replace, icon, debounce } from '../dom.js';
+import { h, replace, icon, photo, debounce } from '../dom.js';
 import { formatDate, statusBadge, plateBadge, jobTitle, STATUS_LABELS } from '../format.js';
 
 let seq = 0;
@@ -28,9 +28,11 @@ export default {
     this.table = h('div', {});
     this.meta = h('p', { class: 'result-meta', 'aria-live': 'polite' });
     replace(root,
-      h('div', { class: 'page-head row row--between', style: 'max-width:none;align-items:end' },
-        h('div', { class: 'stack', style: 'gap:var(--s3)' }, h('p', { class: 'overline' }, 'Staff'), h('h1', {}, 'Workshop board')),
-        h('div', { class: 'field', style: 'min-width:min(320px,100%)' }, h('label', { for: 'board-q' }, 'Find a job'), h('div', { class: 'search' }, icon('search'), search))),
+      h('section', { class: 'banner banner--split', 'aria-labelledby': 'board-h' },
+        photo('/img/hero.webp', { cls: 'banner__img', width: 1600, height: 840, eager: true }),
+        h('div', { class: 'banner__content' },
+          h('div', { class: 'stack', style: 'gap:var(--s3)' }, h('p', { class: 'overline' }, 'Staff'), h('h1', { id: 'board-h' }, 'Workshop board')),
+          h('div', { class: 'field', style: 'min-width:min(320px,100%)' }, h('label', { for: 'board-q' }, 'Find a job'), h('div', { class: 'search' }, icon('search'), search)))),
       this.counters, this.meta, this.table);
     load();
     return this;

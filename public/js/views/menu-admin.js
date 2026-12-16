@@ -1,7 +1,7 @@
 // Menu editor (admin): full CRUD for services. Archive = soft delete; hard delete only when unused.
 import { api, ApiError } from '../api.js';
 import { setState } from '../store.js';
-import { h, replace, field, errorSummary, setBusy, toast, confirmDialog, icon } from '../dom.js';
+import { h, replace, field, errorSummary, setBusy, toast, confirmDialog, icon, photo } from '../dom.js';
 import { formatMoney, formatDuration, CATEGORY_LABELS } from '../format.js';
 
 async function load() {
@@ -111,10 +111,12 @@ export default {
   mount(root) {
     this.table = h('div', {});
     replace(root,
-      h('div', { class: 'page-head row row--between', style: 'max-width:none;align-items:end' },
-        h('div', { class: 'stack', style: 'gap:var(--s3)' }, h('p', { class: 'overline' }, 'Staff'), h('h1', {}, 'Menu editor'),
-          h('p', { class: 'lede' }, 'Archived services stay on old job cards but cannot be booked.')),
-        h('button', { class: 'btn btn--signal', type: 'button', onclick: () => openEditor(null) }, icon('plus'), 'New service')),
+      h('section', { class: 'banner banner--split', 'aria-labelledby': 'menu-admin-h' },
+        photo('/img/engine.webp', { cls: 'banner__img', width: 900, height: 600, eager: true }),
+        h('div', { class: 'banner__content' },
+          h('div', { class: 'stack', style: 'gap:var(--s3)' }, h('p', { class: 'overline' }, 'Staff'), h('h1', { id: 'menu-admin-h' }, 'Menu editor'),
+            h('p', { class: 'lede' }, 'Archived services stay on old job cards but cannot be booked.')),
+          h('button', { class: 'btn btn--signal', type: 'button', onclick: () => openEditor(null) }, icon('plus'), 'New service'))),
       this.table);
     load();
     return this;

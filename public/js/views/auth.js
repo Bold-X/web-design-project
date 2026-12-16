@@ -2,7 +2,7 @@
 import { api, ApiError } from '../api.js';
 import { setState } from '../store.js';
 import { go } from '../router.js';
-import { h, replace, field, errorSummary, setBusy, toast } from '../dom.js';
+import { h, replace, icon, photo, field, errorSummary, setBusy, toast } from '../dom.js';
 
 // Only allow in-app hash paths as redirect targets (no open redirect).
 function safeNext(query, user) {
@@ -35,9 +35,17 @@ function authForm({ root, state, title, overline, intro, fields, submitLabel, su
     }
   });
   render();
-  replace(root, h('div', { class: 'auth' },
-    h('div', { class: 'page-head' }, h('p', { class: 'overline' }, overline), h('h1', {}, title), h('p', { class: 'lede' }, intro)),
-    h('div', { class: 'panel' }, h('div', { class: 'panel__body' }, form, footer))));
+  replace(root, h('div', { class: 'auth-split' },
+    h('div', { class: 'auth-photo' },
+      photo('/img/night.webp', { width: 1200, height: 1400, eager: true }),
+      h('p', { class: 'auth-photo__quote' }, 'Drop the keys in the morning. Follow the job from anywhere.'),
+      h('ul', { class: 'auth-photo__list' },
+        h('li', {}, icon('check'), 'See every status change and mechanic note'),
+        h('li', {}, icon('check'), 'Extra work is quoted before it starts'),
+        h('li', {}, icon('check'), 'All your cars and bookings in one place'))),
+    h('div', { class: 'auth' },
+      h('div', { class: 'page-head' }, h('p', { class: 'overline' }, overline), h('h1', {}, title), h('p', { class: 'lede' }, intro)),
+      form, footer)));
   fields[0].control.focus();
 }
 

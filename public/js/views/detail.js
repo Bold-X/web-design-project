@@ -3,8 +3,8 @@
 // from the server (booking.allowed_next), so the UI never offers a move the rules would reject.
 import { api } from '../api.js';
 import { setState } from '../store.js';
-import { h, replace, setBusy, toast, confirmDialog, icon, field } from '../dom.js';
-import { formatDate, formatStamp, formatMoney, formatDuration, statusBadge, plateBadge, progressRail, jobTitle, STATUS_LABELS } from '../format.js';
+import { h, replace, setBusy, toast, confirmDialog, icon, field, photo } from '../dom.js';
+import { formatDate, formatStamp, formatMoney, formatDuration, statusBadge, plateBadge, progressRail, jobTitle, STATUS_LABELS, categoryImage } from '../format.js';
 
 const ACTION_LABELS = {
   confirmed: 'Confirm booking',
@@ -126,6 +126,7 @@ export default {
                   h('span', { class: 'timeline__who' }, e.actor_role === 'admin' ? 'Workshop' : e.actor_name ?? '')))))))),
         h('aside', { class: 'stack', style: 'gap:var(--s5)' },
           h('div', { class: 'ticket' },
+            photo(b.kind === 'repair' ? '/img/repair.webp' : categoryImage(b.service?.category), { cls: 'ticket__photo', width: 900, height: 600, eager: true }),
             h('div', { class: 'ticket__top' },
               h('span', { class: 'ticket__label' }, 'Job card'),
               h('dl', { class: 'ticket__rows' }, rows.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v))))),

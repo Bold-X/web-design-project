@@ -39,7 +39,15 @@ const ICONS = {
   clock: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
   wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z',
   plus: 'M12 5v14M5 12h14',
+  check: 'M20 6 9 17l-5-5',
+  calendar: 'M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z',
 };
+
+// Local workshop photo. width/height reserve space (no layout shift); decorative unless alt given.
+export function photo(src, { alt = '', cls, width = 900, height = 600, eager = false } = {}) {
+  return h('img', { src, alt, class: cls, width, height, loading: eager ? 'eager' : 'lazy', decoding: 'async' });
+}
 
 export function icon(name, label) {
   const ns = 'http://www.w3.org/2000/svg';
