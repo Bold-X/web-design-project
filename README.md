@@ -117,4 +117,4 @@ API and validation, data, quality and security tests, diagnosis, limitations and
 
 ## Submitted version
 
-Final tag: `v1.1.0`.
+Final tag: `v1.2.0`.

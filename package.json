@@ -1,6 +1,6 @@
 {
   "name": "carcare",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "CarCare – car maintenance and service booking system (CSE362c ServiceHub project)",
   "type": "module",
   "private": true,
