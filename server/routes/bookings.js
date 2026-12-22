@@ -1,9 +1,9 @@
 import { HttpError, readJson, validationError } from '../http.js';
-import { validateBooking, validateStatusChange, hasErrors } from '../validation.js';
+import { validateBooking, validateStatusChange, hasErrors, isRealDate } from '../validation.js';
 import { requireUser } from '../auth.js';
 import { transaction, bookingRef, parseBookingRef } from '../db.js';
 import {
-  SLOTS, BAYS, checkBookingDate, remainingCapacity, allowedNextStatuses, canTransition, shopToday, addDays, MAX_LEAD_DAYS,
+  SLOTS, STATUSES, BAYS, checkBookingDate, remainingCapacity, allowedNextStatuses, canTransition, shopToday, addDays, MAX_LEAD_DAYS,
 } from '../rules.js';
 
 const BOOKING_SELECT = `
@@ -46,9 +46,7 @@ function loadVisibleBooking(ctx, ref) {
 export default [
   ['GET', '/api/availability', async (ctx) => {
     const date = ctx.query.get('date') || '';
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
-      throw new HttpError(400, 'Query parameter "date" must be YYYY-MM-DD.');
-    }
+    if (!isRealDate(date)) throw new HttpError(400, 'Query parameter "date" must be a real date (YYYY-MM-DD).');
     const reason = checkBookingDate(date, ctx.now());
     const rows = ctx.db.prepare(`
       SELECT slot, COUNT(*) AS n FROM bookings
@@ -74,6 +72,7 @@ export default [
     const params = [];
     if (user.role !== 'admin') { where.push('b.user_id = ?'); params.push(user.id); }
     const status = ctx.query.get('status');
+    if (status && !STATUSES.includes(status)) throw new HttpError(400, `Status must be one of: ${STATUSES.join(', ')}.`);
     if (status) { where.push('b.status = ?'); params.push(status); }
     const q = (ctx.query.get('q') || '').trim().slice(0, 40);
     if (q) {

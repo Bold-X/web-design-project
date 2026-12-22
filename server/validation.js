@@ -85,6 +85,13 @@ export function validateService(body) {
   return { value: { name, category, description, price_cents, duration_min, active }, errors };
 }
 
+// True only for a real calendar date written as YYYY-MM-DD (2026-02-31 is not one).
+export function isRealDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const d = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === text;
+}
+
 export function normalisePlate(raw) {
   return clean(raw).toUpperCase().replace(/\s+/g, ' ');
 }
@@ -108,10 +115,7 @@ export function validateBooking(body, now = new Date()) {
   if (!/^[A-Z0-9][A-Z0-9 -]{1,10}[A-Z0-9]$/.test(plate)) errors.plate = 'Plate must be 3–12 letters, digits, spaces or dashes.';
 
   const appointment_date = str(body.appointment_date);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(appointment_date) || Number.isNaN(Date.parse(`${appointment_date}T00:00:00Z`))
-      || new Date(`${appointment_date}T00:00:00Z`).toISOString().slice(0, 10) !== appointment_date) {
-    errors.appointment_date = 'Enter a valid date (YYYY-MM-DD).';
-  }
+  if (!isRealDate(appointment_date)) errors.appointment_date = 'Enter a valid date (YYYY-MM-DD).';
   const slot = str(body.slot);
   if (!SLOTS.includes(slot)) errors.slot = 'Choose one of the listed time slots.';
 

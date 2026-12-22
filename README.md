@@ -47,7 +47,7 @@ Other commands:
 
 | Command | What it does |
 |---------|--------------|
-| `npm test` | Runs all 60 automated tests (unit, HTTP integration, business rule, security, persistence, static accessibility) on a temporary database |
+| `npm test` | Runs all 65 automated tests (unit, HTTP integration, business rule, security, persistence, static accessibility) on a temporary database |
 | `npm run evidence` | Regenerates the HTTP, validation and security transcripts in `evidence/` and the latest test log |
 | `npm run capture-ui` | Regenerates the screenshots in `evidence/ui/` with headless Chrome/Edge |
 | `npm run reset` | Deletes `data/carcare.db` and reseeds it |
@@ -107,7 +107,7 @@ data/              SQLite database and generated dev credentials (both git-ignor
 | [evidence/ui](evidence/ui) | screenshots of J1–J3 at desktop and mobile widths, validation errors |
 | [evidence/http](evidence/http) | request/response transcripts for J1, J2, J3 and service CRUD, with the stored rows read back |
 | [evidence/validation](evidence/validation) | invalid requests sent straight to the server, showing nothing was stored |
-| [evidence/quality](evidence/quality) | latest test run, before/after output for defects D1 and D2 |
+| [evidence/quality](evidence/quality) | latest test run, before/after output for defects D1, D2 and D4 |
 | [evidence/security](evidence/security) | scripted verification of controls S1–S13 and manual browser checks |
 
 ## Report

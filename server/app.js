@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, normalize, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { HttpError, sendJson, sendError } from './http.js';
+import { HttpError, sendJson, sendError, decodePath } from './http.js';
 import { applySecurityHeaders, csrfGuard, createLoginLimiter } from './security.js';
 import { currentUser } from './auth.js';
 import authRoutes from './routes/auth.js';
@@ -32,13 +32,22 @@ function compile(routes) {
   });
 }
 
+// D4: addresses such as "//" make new URL() throw, so parsing must happen inside the error handling.
+function parseAddress(rawUrl) {
+  try {
+    return new URL(rawUrl, 'http://localhost');
+  } catch {
+    throw new HttpError(400, 'The address is not valid.');
+  }
+}
+
 export function createApp(db, { now = () => new Date(), logger = console, limiter = createLoginLimiter() } = {}) {
   const routes = compile([...authRoutes, ...serviceRoutes, ...bookingRoutes]);
 
   async function serveStatic(req, res, pathname) {
     // Single-page app: unknown paths fall back to index.html. Path traversal is blocked by
     // normalising and confirming the result stays inside PUBLIC_DIR.
-    let rel = decodeURIComponent(pathname);
+    let rel = decodePath(pathname);
     if (rel === '/' || !extname(rel)) rel = '/index.html';
     const file = normalize(join(PUBLIC_DIR, rel));
     if (!file.startsWith(PUBLIC_DIR + sep)) throw new HttpError(404, 'Not found.');
@@ -62,8 +71,9 @@ export function createApp(db, { now = () => new Date(), logger = console, limite
     const started = Date.now();
     applySecurityHeaders(res);
     res.setHeader('X-Request-Id', requestId);
-    const url = new URL(req.url, 'http://localhost');
+    let url = null;
     try {
+      url = parseAddress(req.url);
       if (!url.pathname.startsWith('/api/')) {
         if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Method not allowed.');
         await serveStatic(req, res, url.pathname);
@@ -78,7 +88,7 @@ export function createApp(db, { now = () => new Date(), logger = console, limite
         throw new HttpError(405, `Method ${req.method} is not allowed here.`);
       }
       const match = route.pattern.exec(url.pathname);
-      const params = Object.fromEntries(route.keys.map((k, i) => [k, decodeURIComponent(match[i + 1])]));
+      const params = Object.fromEntries(route.keys.map((k, i) => [k, decodePath(match[i + 1])]));
       const ctx = {
         req, res, db, params, now, limiter,
         query: url.searchParams,
@@ -89,10 +99,10 @@ export function createApp(db, { now = () => new Date(), logger = console, limite
       const result = await route.handler(ctx);
       sendJson(res, result.status, result.body ?? {}, result.headers);
     } catch (err) {
-      if (!(err instanceof HttpError)) logger.error?.(`[${requestId}] ${req.method} ${url.pathname}`, err);
+      if (!(err instanceof HttpError)) logger.error?.(`[${requestId}] ${req.method} ${req.url}`, err);
       if (!res.headersSent) sendError(res, err, requestId);
     } finally {
-      if (url.pathname.startsWith('/api/')) {
+      if (url?.pathname.startsWith('/api/')) {
         logger.info?.(`[${requestId}] ${req.method} ${url.pathname}${url.search} -> ${res.statusCode} (${Date.now() - started} ms)`);
       }
     }

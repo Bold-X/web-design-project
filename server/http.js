@@ -53,13 +53,25 @@ export async function readJson(req) {
   }
 }
 
+// Decodes a %-encoded part of the address. Broken encoding is the client's mistake: 400, not 500.
+export function decodePath(text) {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    throw new HttpError(400, 'The address is not valid.');
+  }
+}
+
 export function parseCookies(header = '') {
   const out = {};
   for (const part of header.split(';')) {
     const i = part.indexOf('=');
     if (i < 0) continue;
     const k = part.slice(0, i).trim();
-    if (k) out[k] = decodeURIComponent(part.slice(i + 1).trim());
+    if (!k) continue;
+    try {
+      out[k] = decodeURIComponent(part.slice(i + 1).trim());
+    } catch { /* D4: skip a malformed cookie, keep the others */ }
   }
   return out;
 }

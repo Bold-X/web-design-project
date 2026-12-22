@@ -1,0 +1,16 @@
+# Defect D4 — AFTER fix
+# Command: node --test tests/regression-d4-malformed-url.test.js
+# Run at: 2026-12-22T18:35:58Z
+
+✔ D4: a malformed page address is a 400, not a 500 (14.0569ms)
+✔ D4: a malformed booking reference is a 400, not a 500 (1.7689ms)
+✔ D4: a malformed cookie is ignored and the session next to it still works (29.0048ms)
+✔ D4: the address "//" is a 400 and the server keeps running (1.4106ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.8512
