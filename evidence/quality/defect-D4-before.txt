@@ -1,0 +1,77 @@
+# Defect D4 — BEFORE fix (commit 9aa553e + new regression tests)
+# Command: node --test tests/regression-d4-malformed-url.test.js
+# Run at: 2026-12-22T18:35:33Z
+
+✖ D4: a malformed page address is a 400, not a 500 (14.7447ms)
+✖ D4: a malformed booking reference is a 400, not a 500 (2.7082ms)
+✖ D4: a malformed cookie is ignored and the session next to it still works (1.6168ms)
+✖ D4: the address "//" is a 400 and the server keeps running (2014.9587ms)
+ℹ Error: Test hook "before" at tests\regression-d4-malformed-url.test.js:10:1 generated asynchronous activity after the test ended. This activity created the error "TypeError: Invalid URL" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2227.8964
+
+✖ failing tests:
+
+test at tests\regression-d4-malformed-url.test.js:16:1
+✖ D4: a malformed page address is a 400, not a 500 (14.7447ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///<project>/tests/regression-d4-malformed-url.test.js:17:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\regression-d4-malformed-url.test.js:20:1
+✖ D4: a malformed booking reference is a 400, not a 500 (2.7082ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///<project>/tests/regression-d4-malformed-url.test.js:21:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\regression-d4-malformed-url.test.js:24:1
+✖ D4: a malformed cookie is ignored and the session next to it still works (1.6168ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///<project>/tests/regression-d4-malformed-url.test.js:25:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\regression-d4-malformed-url.test.js:31:1
+✖ D4: the address "//" is a 400 and the server keeps running (2014.9587ms)
+  [TimeoutError: The operation was aborted due to timeout]

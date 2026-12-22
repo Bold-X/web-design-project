@@ -37,6 +37,14 @@ describe('J1 browse services', () => {
     assert.equal((await c.get('/api/services/9999')).status, 404);
     assert.equal((await c.get('/api/services/abc')).status, 404);
   });
+  test('an impossible date and an unknown status filter are 400', async () => {
+    assert.equal((await client(srv.url).get('/api/availability?date=2026-02-31')).status, 400);
+    const admin = client(srv.url);
+    await admin.login(ADMIN);
+    assert.equal((await admin.get('/api/bookings?status=lost')).status, 400);
+    assert.equal((await admin.get('/api/bookings?status=pending')).status, 200);
+  });
+
   test('availability reports remaining bays per slot', async () => {
     const r = await client(srv.url).get(`/api/availability?date=${TOMORROW}`);
     assert.equal(r.status, 200);

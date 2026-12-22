@@ -1,0 +1,24 @@
+# D4 reproduced before the fix (commit 9aa553e, temporary database), 2026-12-22T18:35:54Z
+# One request for the address "//", no sign-in needed. The process then exits with code 1.
+
+/%E0%A4%A  -> HTTP/1.1 500 Internal Server Error server exit: null
+/api/bookings/%E0%A4%A  -> HTTP/1.1 500 Internal Server Error server exit: null
+/api/services Cookie: carcare_sid=%E0%A4%A -> HTTP/1.1 500 Internal Server Error server exit: null
+/api/services Cookie: other=%zz -> HTTP/1.1 500 Internal Server Error server exit: null
+//  -> ECONNRESET server exit: null
+final exit 1 bindingUrl.parse(input, base, true);
+                        ^
+
+TypeError: Invalid URL
+    at new URL (node:internal/url:895:25)
+    at Server.handle (file:///<project>/server/app.js:65:17)
+    at Server.emit (node:events:514:28)
+    at parserOnIncoming (node:_http_server:1293:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17) {
+  code: 'ERR_INVALID_URL',
+  input: '//',
+  base: 'http://localhost'
+}
+
+Node.js v24.21.0
+
